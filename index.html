@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZMH POS System</title>
+  <title>ZMH Smart POS Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -17,79 +17,219 @@
         <div class="brand-logo">Z</div>
         <div>
           <h1 data-i18n="appTitle">ZMH Smart POS</h1>
-          <p class="subtitle" data-i18n="appSubtitle">Professional Point of Sale</p>
+          <p class="subtitle">
+            <span id="shiftBadge" class="status-badge closed">ဆိုင်ပိတ်ထားသည်</span>
+          </p>
         </div>
       </div>
 
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="posTab" data-i18n="tabPos">အရောင်း (POS)</button>
+        <button class="nav-btn" data-tab="inventoryTab" data-i18n="tabInventory">ပစ္စည်းနှင့်လက်ကျန်</button>
+        <button class="nav-btn" data-tab="salesTab" data-i18n="tabSales">အရောင်းမှတ်တမ်း</button>
+        <button class="nav-btn" data-tab="shiftTab" data-i18n="tabShift">ဆိုင်ဖွင့်/ပိတ်</button>
+      </nav>
+
       <div class="topbar-actions">
-        <div class="search-box">
-          <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ပစ္စည်းရှာရန်..." />
-        </div>
         <button id="langToggle" class="btn-outline" type="button">
           <span id="langLabel">EN</span>
         </button>
       </div>
     </header>
 
-    <!-- Main Layout -->
-    <main class="main-content">
-      <!-- Left: Product Catalog -->
-      <section class="catalog-section">
-        <div class="category-bar" id="categoryBar">
-          <button class="cat-btn active" data-category="all" data-i18n="catAll">အားလုံး</button>
-          <button class="cat-btn" data-category="drink" data-i18n="catDrink">အအေး / ကော်ဖီ</button>
-          <button class="cat-btn" data-category="food" data-i18n="catFood">အစားအစာ</button>
-          <button class="cat-btn" data-category="service" data-i18n="catService">ဝန်ဆောင်မှု</button>
-        </div>
+    <!-- Main Container -->
+    <main class="main-wrapper">
+      <!-- TAB 1: POS -->
+      <section id="posTab" class="tab-panel active">
+        <div class="pos-layout">
+          <div class="catalog-section">
+            <div class="toolbar">
+              <div class="category-bar" id="categoryBar">
+                <button class="cat-btn active" data-category="all" data-i18n="catAll">အားလုံး</button>
+                <button class="cat-btn" data-category="drink" data-i18n="catDrink">အအေး</button>
+                <button class="cat-btn" data-category="food" data-i18n="catFood">အစားအစာ</button>
+                <button class="cat-btn" data-category="household" data-i18n="catHousehold">လူသုံးကုန်</button>
+                <button class="cat-btn" data-category="service" data-i18n="catService">ဝန်ဆောင်မှု</button>
+              </div>
+              <input type="text" id="searchInput" class="form-input search-input" data-i18n-placeholder="searchPlaceholder" placeholder="ပစ္စည်းရှာရန်..." />
+            </div>
 
-        <div class="product-grid" id="productGrid">
-          <!-- Products will be rendered by script.js -->
+            <div class="product-grid" id="productGrid"></div>
+          </div>
+
+          <aside class="cart-section">
+            <div class="cart-header">
+              <h2 data-i18n="cartTitle">လက်ရှိအမှာစာ</h2>
+              <button id="clearCartBtn" class="btn-text-danger" type="button" data-i18n="clearCart">အားလုံးဖျက်</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+              <div class="empty-cart" data-i18n="emptyCart">ပစ္စည်းမရွေးရသေးပါ</div>
+            </div>
+
+            <div class="cart-summary">
+              <div class="summary-row">
+                <span data-i18n="subtotal">ကျသင့်ငွေ</span>
+                <span id="subtotalAmount">0 MMK</span>
+              </div>
+              <div class="summary-row">
+                <span data-i18n="discount">လျှော့ဈေး (%)</span>
+                <input type="number" id="discountInput" min="0" max="100" value="0" class="mini-input" />
+              </div>
+              <div class="summary-row">
+                <span data-i18n="tax">အခွန် (5%)</span>
+                <span id="taxAmount">0 MMK</span>
+              </div>
+              <div class="summary-row total-row">
+                <span data-i18n="grandTotal">စုစုပေါင်း</span>
+                <span id="grandTotalAmount">0 MMK</span>
+              </div>
+
+              <div class="payment-group">
+                <label data-i18n="paymentMethod">ငွေပေးချေမှုနည်းလမ်း</label>
+                <div class="payment-options">
+                  <button class="pay-btn active" data-method="cash" data-i18n="payCash">ငွေသား</button>
+                  <button class="pay-btn" data-method="kpay">KBZPay</button>
+                  <button class="pay-btn" data-method="wave">WavePay</button>
+                </div>
+              </div>
+
+              <button id="checkoutBtn" class="btn-primary btn-block" type="button" data-i18n="checkout">
+                ငွေရှင်းမည် / ဘောင်ချာထုတ်မည်
+              </button>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <!-- Right: Cart & Checkout -->
-      <aside class="cart-section">
-        <div class="cart-header">
-          <h2 data-i18n="cartTitle">လက်ရှိအမှာစာ</h2>
-          <button id="clearCartBtn" class="btn-text-danger" type="button" data-i18n="clearCart">အားလုံးဖျက်</button>
+      <!-- TAB 2: INVENTORY / ADMIN -->
+      <section id="inventoryTab" class="tab-panel">
+        <div class="panel-card">
+          <h2 class="panel-title" data-i18n="addProductTitle">ပစ္စည်းအသစ်ထည့်ရန် / ပြင်ဆင်ရန်</h2>
+          <form id="productForm" class="admin-form">
+            <input type="hidden" id="editProductId" />
+            <input type="text" id="prodNameMy" class="form-input" placeholder="ပစ္စည်းအမည် (မြန်မာ)" required />
+            <input type="text" id="prodNameEn" class="form-input" placeholder="Product Name (English)" required />
+            <select id="prodCategory" class="form-input">
+              <option value="drink">အအေး (Drink)</option>
+              <option value="food">အစားအစာ (Food)</option>
+              <option value="household">လူသုံးကုန် (Household)</option>
+              <option value="service">ဝန်ဆောင်မှု (Service)</option>
+            </select>
+            <input type="number" id="prodPrice" class="form-input" placeholder="ဈေးနှုန်း (MMK)" min="0" required />
+            <input type="number" id="prodStock" class="form-input" placeholder="လက်ကျန်အရေအတွက် (Stock)" min="0" required />
+            <input type="text" id="prodIcon" class="form-input" placeholder="Emoji (ဥပမာ: 🥤)" value="📦" />
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="saveProductBtn" data-i18n="saveProduct">သိမ်းဆည်းမည်</button>
+              <button type="button" class="btn-outline" id="resetFormBtn" data-i18n="resetForm">ဖျက်မည်</button>
+            </div>
+          </form>
         </div>
 
-        <div class="cart-items" id="cartItems">
-          <div class="empty-cart" data-i18n="emptyCart">ပစ္စည်းမရွေးရသေးပါ</div>
+        <div class="panel-card">
+          <div class="panel-header-row">
+            <h2 class="panel-title" data-i18n="stockListTitle">ပစ္စည်းလက်ကျန်စာရင်း</h2>
+            <span id="lowStockAlert" class="badge-warning"></span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Icon</th>
+                  <th data-i18n="colName">ပစ္စည်းအမည်</th>
+                  <th data-i18n="colCat">အမျိုးအစား</th>
+                  <th data-i18n="colPrice">ဈေးနှုန်း</th>
+                  <th data-i18n="colStock">လက်ကျန်</th>
+                  <th data-i18n="colAction">လုပ်ဆောင်ချက်</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SALES HISTORY -->
+      <section id="salesTab" class="tab-panel">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span data-i18n="totalOrders">စုစုပေါင်းဘောင်ချာ</span>
+            <strong id="statOrders">0</strong>
+          </div>
+          <div class="stat-card">
+            <span data-i18n="totalRevenue">စုစုပေါင်းရောင်းရငွေ</span>
+            <strong id="statRevenue">0 MMK</strong>
+          </div>
+          <div class="stat-card">
+            <span data-i18n="todayRevenue">ယနေ့ရောင်းရငွေ</span>
+            <strong id="statToday">0 MMK</strong>
+          </div>
         </div>
 
-        <div class="cart-summary">
-          <div class="summary-row">
-            <span data-i18n="subtotal">စုစုပေါင်းကျသင့်ငွေ</span>
-            <span id="subtotalAmount">0 MMK</span>
+        <div class="panel-card">
+          <div class="panel-header-row">
+            <h2 class="panel-title" data-i18n="salesHistoryTitle">အရောင်းမှတ်တမ်းများ</h2>
+            <div class="btn-group">
+              <button id="exportCsvBtn" class="btn-primary" type="button">Export Excel / CSV</button>
+              <button id="clearSalesBtn" class="btn-danger-outline" type="button" data-i18n="clearHistory">မှတ်တမ်းရှင်း</button>
+            </div>
           </div>
-          <div class="summary-row">
-            <span data-i18n="discount">လျှော့ဈေး (%)</span>
-            <input type="number" id="discountInput" min="0" max="100" value="0" class="mini-input" />
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th data-i18n="colDate">ရက်စွဲ / အချိန်</th>
+                  <th data-i18n="colItems">ပစ္စည်းများ</th>
+                  <th data-i18n="colPay">ငွေပေးချေမှု</th>
+                  <th data-i18n="colTotal">စုစုပေါင်း</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody"></tbody>
+            </table>
           </div>
-          <div class="summary-row">
-            <span data-i18n="tax">အခွန် (5%)</span>
-            <span id="taxAmount">0 MMK</span>
-          </div>
-          <div class="summary-row total-row">
-            <span data-i18n="grandTotal">ကျသင့်ငွေစုစုပေါင်း</span>
-            <span id="grandTotalAmount">0 MMK</span>
-          </div>
+        </div>
+      </section>
 
-          <div class="payment-group">
-            <label data-i18n="paymentMethod">ငွေပေးချေမှုနည်းလမ်း</label>
-            <div class="payment-options">
-              <button class="pay-btn active" data-method="cash" data-i18n="payCash">ငွေသား</button>
-              <button class="pay-btn" data-method="kpay" data-i18n="payKpay">KBZPay</button>
-              <button class="pay-btn" data-method="wave" data-i18n="payWave">WavePay</button>
+      <!-- TAB 4: SHIFT OPEN / CLOSE -->
+      <section id="shiftTab" class="tab-panel">
+        <div class="shift-grid">
+          <div class="panel-card">
+            <h2 class="panel-title" data-i18n="shiftControlTitle">ဆိုင်ဖွင့် / ဆိုင်ပိတ် စီမံခန့်ခွဲမှု</h2>
+            <div id="shiftStatusBox" class="shift-status-box"></div>
+            
+            <div class="shift-form" id="openShiftForm">
+              <label data-i18n="openingCashLabel">ဆိုင်ဖွင့် လက်ကျန်ငွေ (Opening Cash - MMK)</label>
+              <input type="number" id="openingCashInput" class="form-input" value="50000" min="0" />
+              <button id="openShiftBtn" class="btn-success btn-block" type="button" data-i18n="openShiftBtn">ဆိုင်ဖွင့်မည် (Open Shift)</button>
+            </div>
+
+            <div class="shift-form" id="closeShiftForm" style="display:none;">
+              <label data-i18n="closingCashLabel">လက်တွေ့ရှိသော ငွေသား (Actual Closing Cash - MMK)</label>
+              <input type="number" id="closingCashInput" class="form-input" value="0" min="0" />
+              <button id="closeShiftBtn" class="btn-danger btn-block" type="button" data-i18n="closeShiftBtn">ဆိုင်ပိတ်မည် (Close Shift)</button>
             </div>
           </div>
 
-          <button id="checkoutBtn" class="btn-primary btn-block" type="button" data-i18n="checkout">
-            ငွေရှင်းမည် / ဘောင်ချာထုတ်မည်
-          </button>
+          <div class="panel-card">
+            <h2 class="panel-title" data-i18n="shiftLogTitle">ဆိုင်ဖွင့်/ပိတ် မှတ်တမ်း</h2>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colDate">အချိန်</th>
+                    <th>Status</th>
+                    <th>Opening</th>
+                    <th>Closing / Sales</th>
+                  </tr>
+                </thead>
+                <tbody id="shiftLogBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-      </aside>
+      </section>
     </main>
 
     <!-- Footer -->
