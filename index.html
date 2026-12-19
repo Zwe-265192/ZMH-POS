@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZMH POS System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">Z</div>
+        <div>
+          <h1 data-i18n="appTitle">ZMH Smart POS</h1>
+          <p class="subtitle" data-i18n="appSubtitle">Professional Point of Sale</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ပစ္စည်းရှာရန်..." />
+        </div>
+        <button id="langToggle" class="btn-outline" type="button">
+          <span id="langLabel">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-content">
+      <!-- Left: Product Catalog -->
+      <section class="catalog-section">
+        <div class="category-bar" id="categoryBar">
+          <button class="cat-btn active" data-category="all" data-i18n="catAll">အားလုံး</button>
+          <button class="cat-btn" data-category="drink" data-i18n="catDrink">အအေး / ကော်ဖီ</button>
+          <button class="cat-btn" data-category="food" data-i18n="catFood">အစားအစာ</button>
+          <button class="cat-btn" data-category="service" data-i18n="catService">ဝန်ဆောင်မှု</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Products will be rendered by script.js -->
+        </div>
+      </section>
+
+      <!-- Right: Cart & Checkout -->
+      <aside class="cart-section">
+        <div class="cart-header">
+          <h2 data-i18n="cartTitle">လက်ရှိအမှာစာ</h2>
+          <button id="clearCartBtn" class="btn-text-danger" type="button" data-i18n="clearCart">အားလုံးဖျက်</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+          <div class="empty-cart" data-i18n="emptyCart">ပစ္စည်းမရွေးရသေးပါ</div>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span data-i18n="subtotal">စုစုပေါင်းကျသင့်ငွေ</span>
+            <span id="subtotalAmount">0 MMK</span>
+          </div>
+          <div class="summary-row">
+            <span data-i18n="discount">လျှော့ဈေး (%)</span>
+            <input type="number" id="discountInput" min="0" max="100" value="0" class="mini-input" />
+          </div>
+          <div class="summary-row">
+            <span data-i18n="tax">အခွန် (5%)</span>
+            <span id="taxAmount">0 MMK</span>
+          </div>
+          <div class="summary-row total-row">
+            <span data-i18n="grandTotal">ကျသင့်ငွေစုစုပေါင်း</span>
+            <span id="grandTotalAmount">0 MMK</span>
+          </div>
+
+          <div class="payment-group">
+            <label data-i18n="paymentMethod">ငွေပေးချေမှုနည်းလမ်း</label>
+            <div class="payment-options">
+              <button class="pay-btn active" data-method="cash" data-i18n="payCash">ငွေသား</button>
+              <button class="pay-btn" data-method="kpay" data-i18n="payKpay">KBZPay</button>
+              <button class="pay-btn" data-method="wave" data-i18n="payWave">WavePay</button>
+            </div>
+          </div>
+
+          <button id="checkoutBtn" class="btn-primary btn-block" type="button" data-i18n="checkout">
+            ငွေရှင်းမည် / ဘောင်ချာထုတ်မည်
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>create by ZMH Graphic Design Studio</p>
+    </footer>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="modal-overlay" id="receiptModal">
+    <div class="modal-card">
+      <div class="receipt-paper" id="receiptContent">
+        <div class="receipt-header">
+          <h3>ZMH Smart POS</h3>
+          <p id="receiptDate"></p>
+          <p id="receiptId"></p>
+        </div>
+        <div class="receipt-divider"></div>
+        <div id="receiptItems"></div>
+        <div class="receipt-divider"></div>
+        <div class="receipt-totals" id="receiptTotals"></div>
+        <div class="receipt-footer">
+          <p data-i18n="thankYou">ဝယ်ယူအားပေးမှုကို ကျေးဇူးတင်ပါသည်</p>
+          <p class="small">create by ZMH Graphic Design Studio</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="printReceiptBtn" class="btn-primary" type="button" data-i18n="printReceipt">Print ထုတ်မည်</button>
+        <button id="closeModalBtn" class="btn-outline" type="button" data-i18n="close">ပိတ်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
